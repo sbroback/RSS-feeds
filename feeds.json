@@ -1,0 +1,9 @@
+[
+  {
+    "file": "artificial-analysis.xml",
+    "title": "Artificial Analysis: Articles",
+    "description": "New articles from Artificial Analysis (unofficial feed).",
+    "page": "https://artificialanalysis.ai/articles",
+    "article_pattern": "https://artificialanalysis\\.ai/articles/[^/?#]+"
+  }
+]
