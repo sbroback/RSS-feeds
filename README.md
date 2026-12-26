@@ -6,7 +6,6 @@ RSS feeds for sites that don't publish their own, rebuilt every hour by GitHub A
 | --- | --- |
 | [Artificial Analysis articles](https://artificialanalysis.ai/articles) | https://sbroback.github.io/RSS-feeds/artificial-analysis.xml |
 | [Civitas Outlook](https://www.civitasoutlook.com/) | https://sbroback.github.io/RSS-feeds/civitas-outlook.xml |
-| [TechHQ](https://techhq.com/) | https://sbroback.github.io/RSS-feeds/techhq.xml |
 
 ## How it works
 
