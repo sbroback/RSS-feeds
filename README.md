@@ -6,6 +6,7 @@ RSS feeds for sites that don't publish their own, rebuilt every hour by GitHub A
 | --- | --- |
 | [Artificial Analysis articles](https://artificialanalysis.ai/articles) | https://sbroback.github.io/RSS-feeds/artificial-analysis.xml |
 | [Civitas Outlook](https://www.civitasoutlook.com/) | https://sbroback.github.io/RSS-feeds/civitas-outlook.xml |
+| [Surge AI blog](https://surgehq.ai/blog) | https://sbroback.github.io/RSS-feeds/surge-ai.xml |
 
 ## How it works
 
@@ -15,4 +16,4 @@ If a check fails, an issue titled "Feed check is failing" is opened and assigned
 
 ## Adding a site
 
-Add an entry to `feeds.json` with the listing page and a pattern that matches its article addresses. The site's articles need `og:title` and `article:published_time` tags. If a site only shows the date as text, such as "Published on Dec 23, 2026", set `date_label` to the words before the date. Run `python3 build_feeds.py` to try it; it needs only Python 3.11 or later.
+Add an entry to `feeds.json` with the listing page and a pattern that matches its article addresses. The site's articles need an `og:title` tag, and either an `article:published_time` tag or a `datePublished` value in their JSON-LD data. If a site only shows the date as text, such as "Published on Dec 23, 2026", set `date_label` to the words before the date. If its titles end with the site's name, set `title_suffix` to that ending to remove it. Run `python3 build_feeds.py` to try it; it needs only Python 3.11 or later.

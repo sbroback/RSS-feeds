@@ -91,8 +91,16 @@ def find_labelled_date(content, label):
     return datetime.strptime(" ".join(match.groups()), "%b %d %Y").date().isoformat()
 
 
-def read_article(content, url, now, date_label=None):
+def find_structured_date(content):
+    """Return the datePublished value from a page's JSON-LD data."""
+    match = re.search(r'"datePublished"\s*:\s*"([^"]+)"', content)
+    return match and match[1]
+
+
+def read_article(content, url, now, date_label=None, title_suffix=" |"):
     meta = parse(content).meta
+    if "article:published_time" not in meta and (date := find_structured_date(content)):
+        meta["article:published_time"] = date
     if date_label and "article:published_time" not in meta:
         date = find_labelled_date(content, date_label)
         if not date:
@@ -102,7 +110,7 @@ def read_article(content, url, now, date_label=None):
     if missing:
         raise ValueError(f"{url} has no {' or '.join(missing)} tag")
     return {
-        "title": " ".join(meta["og:title"].split()).removesuffix(" |"),
+        "title": " ".join(meta["og:title"].split()).removesuffix(title_suffix),
         "link": url,
         "description": meta.get("og:description", ""),
         "date": parse_date(meta["article:published_time"], now),
@@ -158,7 +166,9 @@ def update(feed, output, now, fetch=fetch):
         if link in known_links:
             continue
         try:
-            new.append(read_article(fetch(link), link, now, feed.get("date_label")))
+            new.append(
+                read_article(fetch(link), link, now, feed.get("date_label"), feed.get("title_suffix", " |"))
+            )
         except (OSError, ValueError) as error:
             problems.append(f"{link}: {error}")
 
