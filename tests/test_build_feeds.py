@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
-from build_feeds import load_items, parse_date, update
+from build_feeds import MAX_LINKS, load_items, parse_date, read_article, update
 
 NOW = datetime(2026, 12, 26, 6, tzinfo=timezone.utc)
 FEED = {
@@ -80,7 +80,30 @@ class UpdateTest(unittest.TestCase):
             self.run_update()
 
 
+    def test_only_the_first_links_are_read(self):
+        links = [f"https://x.test/articles/{number}" for number in range(MAX_LINKS + 5)]
+        self.pages[FEED["page"]] = "".join(f'<a href="{link}">A</a>' for link in links)
+        self.pages.update({link: article("A", "2026-12-20") for link in links})
+        self.assertEqual(self.run_update(), [])
+        self.assertEqual(self.fetched, [FEED["page"], *links[:MAX_LINKS]])
+
+
 class DateTest(unittest.TestCase):
+    def test_reads_date_shown_after_a_label(self):
+        page = '<meta property="og:title" content="A  | B"/><p>Dec 1, 2026</p><div>Published on</div><div>{}</div>'
+        for shown in ("Dec 23, 2026", "December 23, 2026"):
+            item = read_article(page.format(shown), "https://x.test/a", NOW, "Published on")
+            self.assertEqual(item["date"], datetime(2026, 12, 23, 12, tzinfo=timezone.utc))
+            self.assertEqual(item["title"], "A | B")
+
+    def test_title_ending_in_an_empty_author_is_tidied(self):
+        page = article("A | ", "2026-12-20")
+        self.assertEqual(read_article(page, "https://x.test/a", NOW)["title"], "A")
+
+    def test_missing_labelled_date_is_an_error(self):
+        with self.assertRaises(ValueError):
+            read_article('<meta property="og:title" content="A"/>', "https://x.test/a", NOW, "Published on")
+
     def test_date_only_is_noon_utc_but_never_in_the_future(self):
         self.assertEqual(parse_date("2026-12-20", NOW).hour, 12)
         self.assertEqual(parse_date("2026-12-26", NOW), NOW)
