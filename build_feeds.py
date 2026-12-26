@@ -24,6 +24,9 @@ ROOT = Path(__file__).parent
 OUTPUT = ROOT / "public"
 BASE_URL = "https://sbroback.github.io/RSS-feeds/"
 MAX_ITEMS = 50
+# Some home pages link to far more articles than a feed keeps. Without a limit,
+# the ones too old to be kept would be fetched again on every run.
+MAX_LINKS = 30
 ATOM = "http://www.w3.org/2005/Atom"
 ET.register_namespace("atom", ATOM)
 
@@ -79,13 +82,27 @@ def parse_date(value, now):
     return min(date, now)
 
 
-def read_article(content, url, now):
+def find_labelled_date(content, label):
+    """Return the ISO date after a visible label, such as "Published on Dec 23, 2026"."""
+    text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", content)).split())
+    match = re.search(re.escape(label) + r" ([A-Z][a-z]{2})[a-z]* (\d{1,2}), (\d{4})", text)
+    if not match:
+        return None
+    return datetime.strptime(" ".join(match.groups()), "%b %d %Y").date().isoformat()
+
+
+def read_article(content, url, now, date_label=None):
     meta = parse(content).meta
+    if date_label and "article:published_time" not in meta:
+        date = find_labelled_date(content, date_label)
+        if not date:
+            raise ValueError(f'{url} has no date after "{date_label}"')
+        meta["article:published_time"] = date
     missing = [name for name in ("og:title", "article:published_time") if name not in meta]
     if missing:
         raise ValueError(f"{url} has no {' or '.join(missing)} tag")
     return {
-        "title": meta["og:title"],
+        "title": " ".join(meta["og:title"].split()).removesuffix(" |"),
         "link": url,
         "description": meta.get("og:description", ""),
         "date": parse_date(meta["article:published_time"], now),
@@ -137,11 +154,11 @@ def update(feed, output, now, fetch=fetch):
         raise ValueError(f"no article links found on {feed['page']}; the site may have been redesigned")
 
     new, problems = [], []
-    for link in links:
+    for link in links[:MAX_LINKS]:
         if link in known_links:
             continue
         try:
-            new.append(read_article(fetch(link), link, now))
+            new.append(read_article(fetch(link), link, now, feed.get("date_label")))
         except (OSError, ValueError) as error:
             problems.append(f"{link}: {error}")
 

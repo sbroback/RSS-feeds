@@ -5,5 +5,20 @@
     "description": "New articles from Artificial Analysis (unofficial feed).",
     "page": "https://artificialanalysis.ai/articles",
     "article_pattern": "https://artificialanalysis\\.ai/articles/[^/?#]+"
+  },
+  {
+    "file": "civitas-outlook.xml",
+    "title": "Civitas Outlook",
+    "description": "New articles from Civitas Outlook (unofficial feed).",
+    "page": "https://www.civitasoutlook.com/",
+    "article_pattern": "https://www\\.civitasoutlook\\.com/research/[^/?#]+",
+    "date_label": "Published on"
+  },
+  {
+    "file": "techhq.xml",
+    "title": "TechHQ",
+    "description": "New articles from TechHQ (unofficial feed).",
+    "page": "https://techhq.com/",
+    "article_pattern": "https://techhq\\.com/news/[^/?#]+/"
   }
 ]
