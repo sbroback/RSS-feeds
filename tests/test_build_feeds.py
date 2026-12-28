@@ -100,6 +100,18 @@ class DateTest(unittest.TestCase):
         page = article("A | ", "2026-12-20")
         self.assertEqual(read_article(page, "https://x.test/a", NOW)["title"], "A")
 
+    def test_reads_date_from_structured_data(self):
+        page = (
+            '<meta property="og:title" content="A"/>'
+            '<script type="application/ld+json">{"@type": "BlogPosting", "datePublished": "2026-12-20"}</script>'
+        )
+        item = read_article(page, "https://x.test/a", NOW)
+        self.assertEqual(item["date"], datetime(2026, 12, 20, 12, tzinfo=timezone.utc))
+
+    def test_site_name_is_removed_from_title(self):
+        item = read_article(article("A | X", "2026-12-20"), "https://x.test/a", NOW, title_suffix=" | X")
+        self.assertEqual(item["title"], "A")
+
     def test_missing_labelled_date_is_an_error(self):
         with self.assertRaises(ValueError):
             read_article('<meta property="og:title" content="A"/>', "https://x.test/a", NOW, "Published on")

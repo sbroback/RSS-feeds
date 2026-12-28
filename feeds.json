@@ -13,5 +13,13 @@
     "page": "https://www.civitasoutlook.com/",
     "article_pattern": "https://www\\.civitasoutlook\\.com/research/[^/?#]+",
     "date_label": "Published on"
+  },
+  {
+    "file": "surge-ai.xml",
+    "title": "Surge AI Blog",
+    "description": "New posts from the Surge AI blog (unofficial feed).",
+    "page": "https://surgehq.ai/blog",
+    "article_pattern": "https://surgehq\\.ai/blog/[^/?#]+",
+    "title_suffix": " | Surge AI"
   }
 ]
