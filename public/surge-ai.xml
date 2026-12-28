@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Surge AI Blog</title>
+    <link>https://surgehq.ai/blog</link>
+    <description>New posts from the Surge AI blog (unofficial feed).</description>
+    <atom:link href="https://sbroback.github.io/RSS-feeds/surge-ai.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>We Gave Five AI Agents $200K to Post-Train Inkling</title>
+      <link>https://surgehq.ai/blog/we-gave-ai-agents-200k-for-post-training</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/we-gave-ai-agents-200k-for-post-training</guid>
+      <description>How good is AI at AI research? We gave five AI agents a $200K post-training budget and asked one to improve itself.</description>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Amazon Ergo vs. Claude Opus on Coding Benchmarks</title>
+      <link>https://surgehq.ai/blog/amazon-ergo-coding-benchmarks</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/amazon-ergo-coding-benchmarks</guid>
+      <description>Amazon’s Ergo beat Claude Opus 5.5 on DeepSWE but finished 26th of 27 on Surge AI’s coding benchmark. What does that tell us?</description>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Gemini Helium Is Almost as Good as Neon, at Half the Cost</title>
+      <link>https://surgehq.ai/blog/gemini-helium</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/gemini-helium</guid>
+      <description>Google’s Gemini Helium on 13 Surge benchmarks: #3 on our Tuesday@Work Index, #1 on DAYJOB: Healthcare and GDP.xlsx, behind on HANDBOOK.md.</description>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>We Taught GLM 5.3 the Taste and Judgment of a Staff Engineer. Its Coding Scores Soared.</title>
+      <link>https://surgehq.ai/blog/teaching-engineering-judgment-glm-5-3</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/teaching-engineering-judgment-glm-5-3</guid>
+      <description>We trained GLM 5.3 on 2,209 tasks that reward engineering taste and judgment, going beyond whether the code passes unit tests. Its score more than doubled on sudo L7 and jumped 24 points on Terminal-Bench 4.</description>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>DAYJOB: Accounting — Can AI Agents Be Trusted With the Books?</title>
+      <link>https://surgehq.ai/blog/dayjob-accounting</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/dayjob-accounting</guid>
+      <description>DAYJOB: Accounting tests whether they can do the work of professional accountants: investigating messy evidence, catching issues nobody explicitly flagged, and knowing when not to make a change.</description>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Newtonometry: Could AI Have Discovered Gravity Too?</title>
+      <link>https://surgehq.ai/blog/newtonometry</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/newtonometry</guid>
+      <description>Newtonometry, Surge AI's new applied science benchmark testing whether AI agents can do the work of real scientists.</description>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Glimmers of RSI: Coding Agents on an Exponential Curve</title>
+      <link>https://surgehq.ai/blog/glimmers-of-rsi</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/glimmers-of-rsi</guid>
+      <description>Coding agents aren't just improving. They're improving faster and developing the engineering judgment to debug complex systems, verify their own work, and challenge flawed assumptions. Surge AI's latest research explores how these advances in coding signal the beginnings of recursive self-improvement.</description>
+      <pubDate>Tue, 24 Nov 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Gemini 4 Neon Scores #1 on the Tuesday@Work Index</title>
+      <link>https://surgehq.ai/blog/gemini-4-neon</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/gemini-4-neon</guid>
+      <description>Gemini 4 Neon tops our Tuesday@Work Index at 71.6, leading Finance, GDP.xlsx, and Riemann-bench while excelling across professional work.</description>
+      <pubDate>Wed, 18 Nov 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>DAYJOB: Law — Can AI Agents Think Like Lawyers?</title>
+      <link>https://surgehq.ai/blog/dayjob-law</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/dayjob-law</guid>
+      <description>DAYJOB: Law challenges AI agents to investigate independently, reason through complex legal problems, and exercise professional judgment when evidence is incomplete or contradictory.</description>
+      <pubDate>Wed, 18 Nov 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>The Smallest Claude Is a Better Software Engineer Than the Biggest GPT</title>
+      <link>https://surgehq.ai/blog/claude-vs-gpt-software-engineering</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/claude-vs-gpt-software-engineering</guid>
+      <description>We benchmarked the top Claude and GPT models on sudo L7. Every Claude beat every GPT.</description>
+      <pubDate>Fri, 13 Nov 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Surge RL Pushes NVIDIA Nemotron 3.5 Super VL Toward Frontier-Level Performance</title>
+      <link>https://surgehq.ai/blog/nvidia-nemotron-3-5-super-training-report</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/nvidia-nemotron-3-5-super-training-report</guid>
+      <description>We trained NVIDIA's Nemotron 3.5 Super VL open model using reinforcement learning on Surge datasets, powered by Thinking Machines' Tinker. Across twelve benchmarks, the trained checkpoints improved up to 18.6 percentage points, reaching performance competitive with much larger frontier models.</description>
+      <pubDate>Thu, 05 Nov 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>We Benchmarked Coding Agent Harnesses. Thinking Harder Beat All of Them.</title>
+      <link>https://surgehq.ai/blog/benchmarking-coding-agent-harnesses</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/benchmarking-coding-agent-harnesses</guid>
+      <description>We benchmarked popular coding agent harnesses against simply increasing thinking effort. One came with 37 skills, spawned 17 agents, cost 8x as much — and performed the worst.</description>
+      <pubDate>Tue, 03 Nov 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Six Surge Benchmarks Join the Fireworks Specialized Intelligence Index</title>
+      <link>https://surgehq.ai/blog/fireworks-specialized-intelligence-index</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/fireworks-specialized-intelligence-index</guid>
+      <description>Six Surge AI benchmarks are now part of the Fireworks Specialized Intelligence Index, measuring how models perform against the demands of real professional work.</description>
+      <pubDate>Wed, 28 Oct 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>DAYJOB: Tax — Benchmarking AI Agents on Professional Tax Work</title>
+      <link>https://surgehq.ai/blog/dayjob-tax</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/dayjob-tax</guid>
+      <description>DAYJOB: Tax evaluates AI agents across 50 realistic tax environments, testing their ability to navigate messy records, exercise professional judgment, and deliver reliable tax work.</description>
+      <pubDate>Tue, 27 Oct 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>sudo L7: Do Coding Agents Have the Taste and Judgment of Staff Engineers?</title>
+      <link>https://surgehq.ai/blog/sudo-l7</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/sudo-l7</guid>
+      <description>Introducing sudo L7, a coding benchmark testing whether AI agents can go beyond correct code and exercise staff-level engineering judgment.</description>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>GDP.xlsx: Can Agents Understand the Spreadsheets That Run the World?</title>
+      <link>https://surgehq.ai/blog/gdp-xlsx</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/gdp-xlsx</guid>
+      <description>GDP.xlsx tests whether frontier agents can read the professional spreadsheets that run the world. It spans 70 tasks across 12 knowledge-work domains: finance, healthcare, engineering, manufacturing, insurance, real estate, legal, human resources, agriculture, energy, logistics, and public sector.</description>
+      <pubDate>Wed, 30 Sep 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>What Does GDP.pdf Teach — Beyond PDFs?</title>
+      <link>https://surgehq.ai/blog/gdp-pdf-post-training</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/gdp-pdf-post-training</guid>
+      <description>Post-training on GDP.pdf improved Kimi K2.7 on GDPval, including tasks without PDFs, and changed how it gathered information and used tools before building deliverables.</description>
+      <pubDate>Tue, 29 Sep 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>DAYJOB: Can Agents Survive a 9 to 5?</title>
+      <link>https://surgehq.ai/blog/dayjob</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/dayjob</guid>
+      <description>Introducing DAYJOB, Surge AI’s benchmark family for economically valuable agents: realistic requests in complex environments, requiring end-to-end professional judgment.</description>
+      <pubDate>Wed, 23 Sep 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Helping Anthropic Build Automated Alignment Researchers</title>
+      <link>https://surgehq.ai/blog/anthropic-automated-alignment-research</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/anthropic-automated-alignment-research</guid>
+      <description>Anthropic recently published new work on automated alignment researchers. Surge contributed to the research by building the human baseline, including researcher recruitment, structured submissions, quality control, and expert review.</description>
+      <pubDate>Tue, 15 Sep 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Hill-Climbing a SWE Agent: What 1,700 Coding Tasks Taught Kimi K2.7</title>
+      <link>https://surgehq.ai/blog/hill-climbing-swe-agent-kimi-k-2-7</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/hill-climbing-swe-agent-kimi-k-2-7</guid>
+      <description>We post-trained Kimi K2.7 on 1,700 Surge agentic coding tasks. The trained model improved on all external benchmarks we tested, including +20.0pp on SWE-Marathon, +12.4pp on DeepSWE, and +7.6pp on Terminal-Bench 4.</description>
+      <pubDate>Fri, 11 Sep 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Fable 5.1, Muse Spark 1.3, and Gemini 3.8 Flash on the Tuesday@Work Index</title>
+      <link>https://surgehq.ai/blog/fable-5-1-tuesday-work-index</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/fable-5-1-tuesday-work-index</guid>
+      <description>Fable 5.1 leads overall with 68.7 on the Tuesday@Work Index. Muse Spark 1.3 leads ComplexConstraints. Gemini 3.8 Flash pushes the cost-performance frontier on frontier mathematics.</description>
+      <pubDate>Thu, 10 Sep 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>DeepSeek V4 Pro Scores 59.7 on the Tuesday@Work Index</title>
+      <link>https://surgehq.ai/blog/deepseek-v4-pro-tuesday-work-index</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/deepseek-v4-pro-tuesday-work-index</guid>
+      <description>DeepSeek V4 Pro scores 59.7 on the Tuesday@Work Index and delivers standout cost-performance on Riemann-bench and ComplexConstraints.</description>
+      <pubDate>Thu, 27 Aug 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Qwen 3.8 Max: 58.7 on the Tuesday@Work Index</title>
+      <link>https://surgehq.ai/blog/qwen-3-8-max-scores-58-7-on-the-tuesday-work-index</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/qwen-3-8-max-scores-58-7-on-the-tuesday-work-index</guid>
+      <description>Qwen 3.8 Max scores 58.7 on the Tuesday@Work Index, up 8.6 points from Qwen 3.7 Max, and reaches the ComplexConstraints cost-performance Pareto frontier.</description>
+      <pubDate>Thu, 20 Aug 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Tuesday@Work Index: Can AI Get Through an Ordinary Day?</title>
+      <link>https://surgehq.ai/blog/tuesday-frontier-work-index</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/tuesday-frontier-work-index</guid>
+      <description>Introducing the Tuesday@Work Index, a composite benchmark measuring how well frontier AI models handle the capabilities required for real professional work.</description>
+      <pubDate>Tue, 18 Aug 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>We Trained a Model on Office Work. It Also Got Better at Coding.</title>
+      <link>https://surgehq.ai/blog/office-work-post-training-improves-coding</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/office-work-post-training-improves-coding</guid>
+      <description>A model post-trained on non-coding office tasks gained 5.7 points on SWE-Bench Pro. Why? Our analysis points to a capability we call Goal-Directed Execution.</description>
+      <pubDate>Mon, 03 Aug 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Chartography Benchmark: Can AI Read the Charts Professionals Use?</title>
+      <link>https://surgehq.ai/blog/chartography</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/chartography</guid>
+      <description>A benchmark for professional chart reasoning: Kaplan-Meier curves, candlesticks, contour maps, Bode plots, and more, written and graded by domain experts.</description>
+      <pubDate>Thu, 16 Jul 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>OpenAI Cites Surge AI’s GDP.pdf in GPT-5.6 Release</title>
+      <link>https://surgehq.ai/blog/openai-gpt-5-6-gdp-pdf-benchmark</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/openai-gpt-5-6-gdp-pdf-benchmark</guid>
+      <description>OpenAI included Surge AI’s GDP.pdf benchmark in its GPT-5.6 release. Its flagship model scored 30.7% on real-world professional document tasks.</description>
+      <pubDate>Thu, 09 Jul 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Training on ComplexConstraints: +10.1 on MultiChallenge, +8.5 on AdvancedIF</title>
+      <link>https://surgehq.ai/blog/training-on-complexconstraints</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/training-on-complexconstraints</guid>
+      <description>We trained a 4B model on 1,000 expert-written rubrics from ComplexConstraints, our frontier instruction-following benchmark. It reached parity with a 60x larger model, and the gains transferred to external benchmarks it never saw.</description>
+      <pubDate>Mon, 29 Jun 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>HANDBOOK.md Benchmark: Can AI Agents Follow a 100-Page Company Policy?</title>
+      <link>https://surgehq.ai/blog/handbook-md</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/handbook-md</guid>
+      <description>A benchmark for long-context enterprise agents: MCP-native RL environments, expert-written handbooks up to 124 pages, deterministic grading. No frontier model exceeds 25%. Instead, they fire employees without authorization, approve self-submitted expenses, and send expired medical records to insurers.</description>
+      <pubDate>Thu, 25 Jun 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Anthropic cited GDP.pdf and Riemann-bench in their Fable 5 and Mythos 5 system card</title>
+      <link>https://surgehq.ai/blog/anthropic-fable-5-mythos-5-cites-surge-benchmarks</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/anthropic-fable-5-mythos-5-cites-surge-benchmarks</guid>
+      <description>Anthropic cited two Surge AI benchmarks, GDP.pdf and Riemann-bench, in their Fable 5 and Mythos 5 release. A look at why expert-built evaluations matter at the frontier.</description>
+      <pubDate>Sun, 07 Jun 2026 12:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>
