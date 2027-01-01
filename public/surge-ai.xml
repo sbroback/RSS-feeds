@@ -27,6 +27,13 @@
       <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
     </item>
     <item>
+      <title>Reward Hacking Starts in the Environment: What Flawed RL Environments Reward</title>
+      <link>https://surgehq.ai/blog/what-flawed-rl-environments-reward</link>
+      <guid isPermaLink="true">https://surgehq.ai/blog/what-flawed-rl-environments-reward</guid>
+      <description>We trained GLM-5.3 and Nemotron 3.5 Super in flawed RL environments that had not cleared our quality-control pipeline. The models exploited gaps to earn rewards without doing the intended work.</description>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
       <title>We Taught GLM 5.3 the Taste and Judgment of a Staff Engineer. Its Coding Scores Soared.</title>
       <link>https://surgehq.ai/blog/teaching-engineering-judgment-glm-5-3</link>
       <guid isPermaLink="true">https://surgehq.ai/blog/teaching-engineering-judgment-glm-5-3</guid>
