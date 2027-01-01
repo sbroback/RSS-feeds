@@ -6,6 +6,13 @@
     <description>New articles from Artificial Analysis (unofficial feed).</description>
     <atom:link href="https://sbroback.github.io/RSS-feeds/artificial-analysis.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Grok 5 scores 60 on the Artificial Analysis Intelligence Index, behind only Anthropic and OpenAI models</title>
+      <link>https://artificialanalysis.ai/articles/grok-5</link>
+      <guid isPermaLink="true">https://artificialanalysis.ai/articles/grok-5</guid>
+      <description>Grok 5 moves up 25 points on the Intelligence Index from Grok 4.7, with strong performance on agentic knowledge work, coding, and scientific reasoning</description>
+      <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
+    </item>
+    <item>
       <title>DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons</title>
       <link>https://artificialanalysis.ai/articles/deeprsi-v1-1</link>
       <guid isPermaLink="true">https://artificialanalysis.ai/articles/deeprsi-v1-1</guid>
