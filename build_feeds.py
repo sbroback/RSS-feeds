@@ -29,6 +29,8 @@ MAX_ITEMS = 50
 MAX_LINKS = 30
 ATOM = "http://www.w3.org/2005/Atom"
 ET.register_namespace("atom", ATOM)
+DC = "http://purl.org/dc/elements/1.1/"
+ET.register_namespace("dc", DC)
 
 
 class PageParser(HTMLParser):
@@ -97,6 +99,20 @@ def find_structured_date(content):
     return match and match[1]
 
 
+def find_author(content):
+    """Return the name of the person credited in a page's JSON-LD data."""
+    match = re.search(r'"author"\s*:\s*\{\s*"@type"\s*:\s*"Person"\s*,\s*"name"\s*:\s*("(?:[^"\\]|\\.)*")', content)
+    return html.unescape(json.loads(match[1])).strip() if match else ""
+
+
+def is_wanted(item, feed):
+    """Leave out authors a feed excludes, unless the title matches its exception."""
+    if item["author"] not in feed.get("exclude_authors", []):
+        return True
+    keep = feed.get("keep_title_pattern")
+    return bool(keep and re.search(keep, item["title"]))
+
+
 def read_article(content, url, now, date_label=None, title_suffix=" |"):
     meta = parse(content).meta
     if "article:published_time" not in meta and (date := find_structured_date(content)):
@@ -114,6 +130,7 @@ def read_article(content, url, now, date_label=None, title_suffix=" |"):
         "link": url,
         "description": meta.get("og:description", ""),
         "date": parse_date(meta["article:published_time"], now),
+        "author": find_author(content),
     }
 
 
@@ -126,6 +143,7 @@ def load_items(path):
             "link": item.findtext("link"),
             "description": html.unescape(item.findtext("description") or ""),
             "date": parsedate_to_datetime(item.findtext("pubDate")),
+            "author": item.findtext(f"{{{DC}}}creator") or "",
         }
         for item in ET.parse(path).iter("item")
     ]
@@ -147,6 +165,8 @@ def render(feed, items):
         ET.SubElement(node, "guid", isPermaLink="true").text = item["link"]
         # Readers treat descriptions as HTML, so a literal "<" has to be escaped.
         ET.SubElement(node, "description").text = html.escape(item["description"], quote=False)
+        if item["author"]:
+            ET.SubElement(node, f"{{{DC}}}creator").text = item["author"]
         ET.SubElement(node, "pubDate").text = format_datetime(item["date"])
     ET.indent(rss)
     return ET.tostring(rss, encoding="utf-8", xml_declaration=True) + b"\n"
@@ -161,21 +181,26 @@ def update(feed, output, now, fetch=fetch):
     if not links:
         raise ValueError(f"no article links found on {feed['page']}; the site may have been redesigned")
 
-    new, problems = [], []
+    new, problems, skipped = [], [], 0
     for link in links[:MAX_LINKS]:
         if link in known_links:
             continue
         try:
-            new.append(
-                read_article(fetch(link), link, now, feed.get("date_label"), feed.get("title_suffix", " |"))
-            )
+            item = read_article(fetch(link), link, now, feed.get("date_label"), feed.get("title_suffix", " |"))
         except (OSError, ValueError) as error:
             problems.append(f"{link}: {error}")
+            continue
+        # Skipped articles aren't saved anywhere, so they are read again on each
+        # run until they leave the first MAX_LINKS links.
+        if is_wanted(item, feed):
+            new.append(item)
+        else:
+            skipped += 1
 
     items = sorted(new + known, key=lambda item: item["date"], reverse=True)[:MAX_ITEMS]
     if items:
         path.write_bytes(render(feed, items))
-    print(f"{feed['file']}: {len(new)} new, {len(items)} total")
+    print(f"{feed['file']}: {len(new)} new, {skipped} skipped, {len(items)} total")
     return problems
 
 
