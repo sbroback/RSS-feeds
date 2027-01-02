@@ -88,6 +88,26 @@ class UpdateTest(unittest.TestCase):
         self.assertEqual(self.fetched, [FEED["page"], *links[:MAX_LINKS]])
 
 
+class FilterTest(unittest.TestCase):
+    def test_excluded_author_is_left_out_unless_title_matches(self):
+        def page(title, author):
+            data = f'"author": {{\n "@type": "Person",\n "name": "{author}"\n}}'
+            return article(title, "2026-12-20") + f'<script type="application/ld+json">{{{data}}}</script>'
+
+        base = "https://x.test/articles/"
+        pages = {
+            FEED["page"]: '<a href="/articles/a"></a><a href="/articles/b"></a><a href="/articles/c"></a>',
+            base + "a": page("Auras", "Ann"),
+            base + "b": page("AI and minds", "Ann"),
+            base + "c": page("Jazz", "Bob"),
+        }
+        feed = {**FEED, "exclude_authors": ["Ann"], "keep_title_pattern": r"\bAI\b"}
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(update(feed, Path(folder), NOW, pages.__getitem__), [])
+            items = load_items(Path(folder) / "x.xml")
+        self.assertEqual({item["title"]: item["author"] for item in items}, {"AI and minds": "Ann", "Jazz": "Bob"})
+
+
 class DateTest(unittest.TestCase):
     def test_reads_date_shown_after_a_label(self):
         page = '<meta property="og:title" content="A  | B"/><p>Dec 1, 2026</p><div>Published on</div><div>{}</div>'

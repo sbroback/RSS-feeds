@@ -21,5 +21,17 @@
     "page": "https://surgehq.ai/blog",
     "article_pattern": "https://surgehq\\.ai/blog/[^/?#]+",
     "title_suffix": " | Surge AI"
+  },
+  {
+    "file": "tetragrammaton.xml",
+    "title": "Tetragrammaton: Essays",
+    "description": "Essays from Tetragrammaton, without the I Ching series or most New Age pieces (unofficial feed).",
+    "page": "https://www.tetragrammaton.com/articles",
+    "article_pattern": "https://www\\.tetragrammaton\\.com/article/(?![^/?#]*i-ching)[^/?#]+",
+    "title_suffix": " – Tetragrammaton",
+    "exclude_authors": [
+      "Molly Hankins"
+    ],
+    "keep_title_pattern": "\\bAI\\b|Artificial Intelligence"
   }
 ]
